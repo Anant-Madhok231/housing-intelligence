@@ -24,8 +24,8 @@ from utils.helpers import (
 
 
 def clean_dataframe(df: pd.DataFrame) -> pd.DataFrame:
-    # drop rows missing important fields
     df = df.copy()
+    # clean price column
     df["price_int"] = df["price"].astype(str).map(parse_price)
     df = df.dropna(subset=["title", "price_int", "location"])
     df["location"] = df["location"].astype(str).map(normalize_location)

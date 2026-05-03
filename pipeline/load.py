@@ -33,6 +33,7 @@ def load_csv_to_db(csv_path) -> int:
 
     rows = []
     with Session(engine) as session:
+        # insert into database
         for _, row in df.iterrows():
             listing = Listing(
                 title=str(row["title"])[:500],

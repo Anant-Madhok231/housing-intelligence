@@ -41,7 +41,7 @@ HEADERS = {
 
 
 def fetch_page(url: str, params: dict[str, Any], retries: int = 4) -> str | None:
-    # fetch page with simple backoff
+    # fetch page
     last_err: Exception | None = None
     for attempt in range(retries):
         try:
